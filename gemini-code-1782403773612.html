@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống luyện thi Tiếng Anh tương tác - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- HỆ THỐNG GIAO DIỆN & STYLE ĐỘNG --- */
+        :root {
+            --primary-teal: #00B4A2;
+            --dark-teal: #00665E;
+            --light-teal: #E6F7F6;
+            --neon-green: #00D26A;
+            --neon-red: #FF4757;
+            --pastel-yellow: #FFF9E6;
+            --accent-orange: #FF9F43;
+            --ipa-purple: #9b59b6;
+            --ipa-bg: #f3e5f5;
+            --text-dark: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #00B4A2, #00A699, #1abc9c, #2ec4b6);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- LỚP NỀN HOẠ TIẾT SVG GAMIFICATION TRÔI LƠ LỬNG --- */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .floating-svg {
+            position: absolute;
+            animation: floatAnimation 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px) rotate(0deg) scale(1); }
+            100% { transform: translateY(-40px) rotate(25deg) scale(1.1); }
+        }
+
+        /* --- HEADER & TIÊU ĐỀ --- */
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            color: white;
+            text-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .author-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 6px 18px;
+            border-radius: 20px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* --- KHUNG THÔNG BÁO QUAN TRỌNG --- */
+        .reminder-box {
+            background: #fff;
+            border: 4px solid var(--accent-orange);
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .reminder-box h3 {
+            color: var(--neon-red);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .reminder-box p {
+            color: #333;
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .reminder-box em {
+            display: block;
+            margin-top: 10px;
+            color: var(--primary-teal);
+            font-style: normal;
+            font-weight: 900;
+        }
+
+        /* --- THẺ BÀI CHỨA CÂU HỎI (MAIN CARD GLASSMORPHISM) --- */
+        .quiz-container {
+            max-width: 820px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 50px;
+            z-index: 10;
+        }
+
+        .exercise-title-banner {
+            background: #f39c12;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .question-header {
+            background: var(--dark-teal);
+            color: white;
+            padding: 14px 25px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-body {
+            padding: 25px;
+        }
+
+        .directive-text {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .underline-target {
+            border-bottom: 3px double var(--neon-red);
+            padding-bottom: 2px;
+            color: #d35400;
+        }
+
+        /* --- HỆ THỐNG NÚT CHỌN ĐÁP ÁN (2x2 GRID ĐẬM CHẤT 3D) --- */
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 650px) {
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-choice {
+            background: #ffffff;
+            border: 3px solid #e2e8f0;
+            border-bottom: 8px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 16px 22px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2d3748;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .btn-choice:hover:not(:disabled) {
+            transform: scale(1.01) translateY(-2px);
+            border-color: var(--primary-teal);
+            border-bottom-width: 8px;
+        }
+
+        .btn-choice:active:not(:disabled) {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        /* Trạng thái Đúng / Sai kích hoạt bằng JS */
+        .btn-choice.correct {
+            background: var(--neon-green) !important;
+            border-color: #00b359 !important;
+            border-bottom: 3px solid #00803f !important;
+            color: white !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .btn-choice.wrong {
+            background: var(--neon-red) !important;
+            border-color: #e62e3d !important;
+            border-bottom: 3px solid #b31c27 !important;
+            color: white !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .btn-choice:disabled {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+
+        /* Hiệu ứng Rung lắc khi trả lời sai */
+        .shake-animation {
+            animation: shakeEffect 0.5s ease-in-out;
+        }
+
+        @keyframes shakeEffect {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        /* --- KHUNG GIẢI THÍCH CHI TIẾT --- */
+        .explanation-card {
+            background: #ffffff;
+            border-radius: 18px;
+            border-left: 8px solid var(--accent-orange);
+            margin-top: 22px;
+            padding: 22px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .explanation-banner {
+            background: var(--pastel-yellow);
+            border: 2px dashed var(--accent-orange);
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+
+        .exp-section {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .exp-section strong {
+            color: var(--dark-teal);
+            font-weight: 900;
+        }
+
+        /* Highlight màu sắc từ vựng theo yêu cầu */
+        .en-word {
+            color: #2980b9;
+            font-weight: 700;
+        }
+
+        .ipa-tag {
+            background: var(--ipa-bg);
+            color: var(--ipa-purple);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        .vi-word {
+            color: #e67e22;
+            font-weight: 700;
+        }
+
+        /* Đồ họa nhân tạo đặc thù bằng CSS */
+        .css-graphic-container {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .sale-sign-box {
+            width: 130px;
+            height: 130px;
+            background: #e74c3c;
+            border: 6px double white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 900;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .sale-sign-box .main-txt { font-size: 1.5rem; letter-spacing: 1px; }
+        .sale-sign-box .sub-txt { font-size: 0.85rem; background: white; color: #e74c3c; padding: 2px 5px; border-radius: 3px; margin-top: 3px; }
+
+        .phone-ui-container {
+            width: 290px;
+            background: #efeae2;
+            border: 10px solid #34495e;
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .phone-bubble {
+            background: white;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border-top-left-radius: 2px;
+            font-size: 0.9rem;
+            color: #333;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        /* --- NÚT TỔNG KẾT --- */
+        .submit-container {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 70px;
+            z-index: 10;
+        }
+
+        .btn-submit-all {
+            background: #f1c40f;
+            color: #2c3e50;
+            border: none;
+            border-bottom: 8px solid #f39c12;
+            border-radius: 35px;
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-submit-all:hover {
+            transform: scale(1.04);
+            background: #f39c12;
+        }
+
+        .btn-submit-all:active {
+            transform: translateY(6px);
+            border-bottom-width: 2px;
+        }
+
+        /* --- MODAL HIỂN THỊ ĐIỂM --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.65);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            border: 6px solid var(--primary-teal);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0);
+        }
+
+        .modal-score {
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--primary-teal);
+            margin: 15px 0;
+        }
+
+        .modal-comment {
+            font-size: 1.1rem;
+            color: #34495e;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn-close-modal {
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-bottom: 5px solid var(--dark-teal);
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border-radius: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- NỀN HOẠ TIẾT SVG CHUYỂN ĐỘNG -->
+    <div class="bg-pattern">
+        <svg class="floating-svg" style="top:8%; left:6%; width:70px;" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+        <svg class="floating-svg" style="top:25%; left:88%; width:50px; animation-delay: 2s;" viewBox="0 0 24 24" fill="white"><path d="M17 8C14.5 8 11.23 9.77 9 12c-2.23 2.23-4 5.5-4 8 0 .55.45 1 1 1 2.5 0 5.77-1.77 8-4 2.23-2.23 4-5.5 4-8 0-.55-.45-1-1-1z"/></svg>
+        <svg class="floating-svg" style="top:65%; left:4%; width:60px; animation-delay: 4s;" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <svg class="floating-svg" style="top:85%; left:82%; width:55px; animation-delay: 1s;" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    </div>
+
+    <header>
+        <div class="author-title">Giáo viên tạo: Ms Lê Hằng English</div>
+    </header>
+
+    <div class="reminder-box">
+        <h3>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h3>
+        <p>Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên. Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!</p>
+        <em>* Kéo tới đâu, làm tới đó! *</em>
+    </div>
+
+    <!-- KHU VỰC CHỨA CÁC CÂU HỎI ĐƯỢC GENERATE TỰ ĐỘNG -->
+    <div class="quiz-container" id="main-quiz-holder"></div>
+
+    <div class="submit-container">
+        <button class="btn-submit-all" onclick="calculateFinalScore()">🏆 TỔNG KẾT KẾT QUẢ 🏆</button>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-box">
+            <h2>KẾT QUẢ KIỂM TRA MÔN TIẾNG ANH</h2>
+            <div class="modal-score" id="score-text">0/0</div>
+            <div class="modal-comment" id="comment-text">Đang tải đánh giá...</div>
+            <button class="btn-close-modal" onclick="closeResultModal()">Đóng & Xem lại bài học</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- TOÀN BỘ DỮ LIỆU ĐỀ BÀI HOÀN CHỈNH 100% --- */
+        const examDatabase = [
+            // EXERCISE 18
+            {
+                exTitle: "Exercise 18: Write complete sentences from the prompts.",
+                directive: "Chọn câu hoàn chỉnh chính xác nhất dựa trên các từ gợi ý.",
+                qText: "Mike/ fond/ sell/ postcards/ raise/ funds.",
+                options: [
+                    "Mike is fond of selling postcards to raise funds.",
+                    "Mike fond of sell postcards to raise funds.",
+                    "Mike is fond with selling postcards for raise funds.",
+                    "Mike is fond of sell postcards to raise funds."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Mike thích bán bưu thiếp để gây quỹ.",
+                    vocab: [
+                        {en: "be fond of + V-ing", ipa: "[ /fɒnd əv/ ]", vi: "thích làm cái gì"},
+                        {en: "raise funds", ipa: "[ /reɪz fʌndz/ ]", vi: "gây quỹ từ thiện"}
+                    ],
+                    whyCorrect: "Cấu trúc cố định luôn là <span class='en-word'>be fond of + V-ing</span> (yêu thích điều gì). Động từ chỉ mục đích phía sau đi kèm dạng <span class='en-word'>to V</span> (<span class='en-word'>to raise funds</span>). Vì vậy đáp án A chính xác hoàn toàn.",
+                    whyWrong: "B thiếu động từ tobe 'is' và sai dạng động từ sau giới từ. C sai giới từ 'with'. D sai vì dùng nguyên mẫu 'sell' ngay sau giới từ 'of'."
+                }
+            },
+            {
+                exTitle: "Exercise 18: Write complete sentences from the prompts.",
+                directive: "Chọn câu hoàn chỉnh chính xác nhất dựa trên các từ gợi ý.",
+                qText: "You/ can/ use/ public transport/ reduce/ traffic jams.",
+                options: [
+                    "You can use public transport to reduce traffic jams.",
+                    "You can using public transport to reduce traffic jams.",
+                    "You can use public transport for reduce traffic jams.",
+                    "You can use public transport reducing traffic jams."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Bạn có thể sử dụng phương tiện giao thông công cộng để giảm thiểu ùn tắc giao thông.",
+                    vocab: [
+                        {en: "public transport", ipa: "[ /ˈpʌblɪk ˈtrænspɔːt/ ]", vi: "phương tiện giao thông công cộng"},
+                        {en: "traffic jam", ipa: "[ /ˈtræfɪk dʒæm/ ]", vi: "ùn tắc giao thông"}
+                    ],
+                    whyCorrect: "Sau động từ khuyết thiếu <span class='en-word'>can</span> phải dùng động từ nguyên thể không to (<span class='en-word'>use</span>). Đồng thời sử dụng cấu trúc <span class='en-word'>to V</span> để chỉ mục đích hành động (<span class='en-word'>to reduce</span>).",
+                    whyWrong: "B dùng 'using' sai quy tắc động từ khuyết thiếu. C dùng 'for reduce' sai ngữ pháp. D dùng 'reducing' không thể hiện được mục đích một cách chính xác."
+                }
+            },
+            {
+                exTitle: "Exercise 18: Write complete sentences from the prompts.",
+                directive: "Chọn câu hoàn chỉnh chính xác nhất dựa trên các từ gợi ý.",
+                qText: "How much/ time/ she/ spend/ this project?",
+                options: [
+                    "How much time does she spend on this project?",
+                    "How much time she spends on this project?",
+                    "How much time do she spend in this project?",
+                    "How much time does she spend for this project?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Cô ấy dành bao nhiêu thời gian cho dự án này?",
+                    vocab: [
+                        {en: "spend time on Sth", ipa: "[ /spend taɪm ɒn/ ]", vi: "dành thời gian vào việc gì"}
+                    ],
+                    whyCorrect: "Đây là câu hỏi ở thì Hiện tại đơn với chủ ngữ ngôi thứ ba số ít 'she', do đó ta mượn trợ động từ <span class='en-word'>does</span>. Cấu trúc đi kèm chuẩn chỉnh là <span class='en-word'>spend + time + on + Sth</span>.",
+                    whyWrong: "B thiếu hẳn trợ động từ tạo câu hỏi. C dùng sai trợ động từ 'do' và sai giới từ 'in'. D dùng sai giới từ 'for' vì quy định cấu trúc là 'on'."
+                }
+            },
+            {
+                exTitle: "Exercise 18: Write complete sentences from the prompts.",
+                directive: "Chọn câu hoàn chỉnh chính xác nhất dựa trên các từ gợi ý.",
+                qText: "John/ work/ this organisation/ when/ he/ be/ student.",
+                options: [
+                    "John worked for this organisation when he was a student.",
+                    "John has been working for this organisation when he was a student.",
+                    "John is working for this organisation when he is a student.",
+                    "John works for this organisation when he was a student."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "John đã làm việc cho tổ chức này khi anh ấy còn là một sinh viên.",
+                    vocab: [
+                        {en: "organisation", ipa: "[ /ˌɔːɡənaɪˈzeɪʃən/ ]", vi: "tổ chức, cơ quan"}
+                    ],
+                    whyCorrect: "Mệnh đề thời gian <span class='en-word'>when he was a student</span> xác định một khoảng thời gian cô lập rõ ràng trong quá khứ, hành động đã chấm dứt hoàn toàn nên mệnh đề chính phải chia thì Quá khứ đơn (<span class='en-word'>worked for</span>).",
+                    whyWrong: "B sai vì phối hợp thì Hiện tại hoàn thành tiếp diễn với mệnh đề quá khứ cô lập. C và D dùng sai thì hiện tại không khớp ngữ cảnh dòng thời gian."
+                }
+            },
+            {
+                exTitle: "Exercise 18: Write complete sentences from the prompts.",
+                directive: "Chọn câu hoàn chỉnh chính xác nhất dựa trên các từ gợi ý.",
+                qText: "They/ make/ donation/ $3000/ nursing home/ last/ week.",
+                options: [
+                    "They made a donation of $3000 to a nursing home last week.",
+                    "They made a donation of $3000 for a nursing home last week.",
+                    "They make a donation of $3000 to a nursing home last week.",
+                    "They donated a donation of $3000 to a nursing home last week."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Họ đã quyên góp một khoản 3000 đô la cho một viện dưỡng lão vào tuần trước.",
+                    vocab: [
+                        {en: "make a donation of... to...", ipa: "[ /meɪk ə dəʊˈneɪʃən/ ]", vi: "quyên góp một khoản tiền tới đâu"},
+                        {en: "nursing home", ipa: "[ /ˈnɜːsɪŋ həʊm/ ]", vi: "viện dưỡng lão"}
+                    ],
+                    whyCorrect: "Có dấu hiệu nhận biết thời gian rõ ràng là <span class='en-word'>last week</span> (tuần trước), động từ phải chia Quá khứ đơn thành <span class='en-word'>made</span>. Cấu trúc chuẩn: <span class='en-word'>make a donation of + số tiền + to + tổ chức nhận</span>.",
+                    whyWrong: "B dùng sai giới từ 'for'. C dùng sai thì Hiện tại đơn 'make'. D lặp từ vô nghĩa 'donated a donation'."
+                }
+            },
+            // EXERCISE 19
+            {
+                exTitle: "Exercise 19: Reorder the words and phrases to make correct sentences.",
+                directive: "Sắp xếp các từ và cụm từ tạo thành một câu có nghĩa hợp lý.",
+                qText: "protect/ They/ often/ clean up/ to/ the dirty river/ the environment/.",
+                options: [
+                    "They often clean up the dirty river to protect the environment.",
+                    "They clean up often the dirty river to protect the environment.",
+                    "To protect the environment they clean up the dirty river often.",
+                    "They often clean up the environment to protect the dirty river."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Họ thường dọn dẹp con sông bị ô nhiễm để bảo vệ môi trường.",
+                    vocab: [
+                        {en: "clean up", ipa: "[ /kliːn ʌp/ ]", vi: "dọn dẹp sạch sẽ"},
+                        {en: "protect", ipa: "[ /prəˈtekt/ ]", vi: "bảo vệ"}
+                    ],
+                    whyCorrect: "Trạng từ chỉ tần suất 'often' đứng trước động từ thường 'clean up'. Cụm từ <span class='en-word'>to protect the environment</span> đóng vai trò mệnh đề trạng ngữ chỉ mục đích đặt cuối câu.",
+                    whyWrong: "B đặt sai vị trí trạng từ chỉ tần suất. C viết sai trật tự phong cách tự nhiên của văn bản. D dịch ngược ý nghĩa logic của các danh từ."
+                }
+            },
+            {
+                exTitle: "Exercise 19: Reorder the words and phrases to make correct sentences.",
+                directive: "Sắp xếp các từ và cụm từ tạo thành một câu có nghĩa hợp lý.",
+                qText: "every Sunday morning/ deliver meals to/ the elderly/ Volunteers/ and sick people/.",
+                options: [
+                    "Volunteers deliver meals to the elderly and sick people every Sunday morning.",
+                    "Volunteers deliver meals to every Sunday morning the elderly and sick people.",
+                    "Every Sunday morning volunteers deliver meals and sick people to the elderly.",
+                    "Meals are delivered to volunteers by the elderly every Sunday morning."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Các tình nguyện viên phát những suất ăn đến người cao tuổi và người bệnh vào mỗi sáng Chủ nhật.",
+                    vocab: [
+                        {en: "deliver", ipa: "[ /dɪˈlɪvər/ ]", vi: "giao, phát hàng/đồ ăn"},
+                        {en: "the elderly", ipa: "[ /ði ˈeldəli/ ]", vi: "người cao tuổi (danh từ tập hợp)"}
+                    ],
+                    whyCorrect: "Cấu trúc chủ ngữ số nhiều <span class='en-word'>Volunteers</span> + hành động hành vi động từ <span class='en-word'>deliver meals to</span> + các đối tượng thụ hưởng và trạng từ chỉ thời gian <span class='en-word'>every Sunday morning</span> đặt ở cuối câu.",
+                    whyWrong: "B chèn cụm thời gian vào giữa cấu trúc giới từ hướng tới tân ngữ. C và D làm sai lệch hoàn toàn ngữ nghĩa gốc của đề bài."
+                }
+            },
+            {
+                exTitle: "Exercise 19: Reorder the words and phrases to make correct sentences.",
+                directive: "Sắp xếp các từ và cụm từ tạo thành một câu có nghĩa hợp lý.",
+                qText: "bring/ can/ us/ a lot of/ Voluntary work/ benefits/.",
+                options: [
+                    "Voluntary work can bring us a lot of benefits.",
+                    "Voluntary work bring can us a lot of benefits.",
+                    "A lot of benefits can bring us voluntary work.",
+                    "Voluntary work can bring a lot of benefits us."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Công việc tình nguyện có thể đem lại cho chúng ta rất nhiều lợi ích.",
+                    vocab: [
+                        {en: "voluntary work", ipa: "[ /ˈvɒləntəri wɜːk/ ]", vi: "công việc tình nguyện"},
+                        {en: "benefit", ipa: "[ /ˈbenɪfɪt/ ]", vi: "lợi ích"}
+                    ],
+                    whyCorrect: "Chủ ngữ là danh từ ghép <span class='en-word'>Voluntary work</span> + động từ tình thái khuyết thiếu <span class='en-word'>can</span> + động từ dạng nguyên mẫu <span class='en-word'>bring</span> + đại từ tân ngữ gián tiếp <span class='en-word'>us</span> + cụm danh từ tân ngữ trực tiếp.",
+                    whyWrong: "B đảo sai vị trí động từ khuyết thiếu 'can'. C sai chủ thể logic thực hiện hành động. D đặt sai đại từ 'us' ra phía sau cụm từ chỉ vật phẩm."
+                }
+            },
+            {
+                exTitle: "Exercise 19: Reorder the words and phrases to make correct sentences.",
+                directive: "Sắp xếp các từ và cụm từ tạo thành một câu có nghĩa hợp lý.",
+                qText: "taught English/ He/ to/ last summer/ in his home town/ a group of street children/.",
+                options: [
+                    "He taught English to a group of street children in his home town last summer.",
+                    "He taught to a group of street children English in his home town last summer.",
+                    "Last summer he taught English in his home town to a group of street children.",
+                    "He in his home town taught English to a group of street children last summer."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Anh ấy đã dạy tiếng Anh cho một nhóm trẻ em đường phố ở quê nhà vào mùa hè năm ngoái.",
+                    vocab: [
+                        {en: "street children", ipa: "[ /striːt ˈtʃɪldrən/ ]", vi: "trẻ em đường phố"},
+                        {en: "home town", ipa: "[ /həʊm taʊn/ ]", vi: "quê nhà, quê hương"}
+                    ],
+                    whyCorrect: "Cấu trúc hành vi <span class='en-word'>teach Sth to Sb</span>. Về trật tự trạng ngữ: cụm chỉ địa điểm (<span class='en-word'>in his home town</span>) luôn đứng trước trạng từ chỉ thời gian (<span class='en-word'>last summer</span>) ở cuối câu.",
+                    whyWrong: "B sai trật tự cấu trúc động từ 'teach'. C và D sắp xếp vị trí các cụm trạng ngữ lộn xộn, kém tự nhiên trong ngữ pháp."
+                }
+            },
+            {
+                exTitle: "Exercise 19: Reorder the words and phrases to make correct sentences.",
+                directive: "Sắp xếp các từ và cụm từ tạo thành một câu có nghĩa hợp lý.",
+                qText: "the poor children/ We/ are collecting/ and clothes/ books/ for/.",
+                options: [
+                    "We are collecting books and clothes for the poor children.",
+                    "We are collecting for the poor children books and clothes.",
+                    "Books and clothes are collecting for us the poor children.",
+                    "We clothes and books are collecting for the poor children."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Chúng tôi đang thu gom sách và quần áo cho những trẻ em nghèo.",
+                    vocab: [
+                        {en: "collect", ipa: "[ /kəˈlekt/ ]", vi: "thu thập, thu gom, quyên góp"},
+                        {en: "poor", ipa: "[ /pɔːr/ ]", vi: "nghèo, có hoàn cảnh khó khăn"}
+                    ],
+                    whyCorrect: "Câu chia ở thì Hiện tại tiếp diễn: S + are + V-ing + O + giới từ chỉ mục đích. Ta có: <span class='en-word'>We are collecting books and clothes for the poor children</span>.",
+                    whyWrong: "B đưa cụm giới từ 'for...' chèn vào giữa động từ và tân ngữ trực tiếp. C sai dạng bị động ý nghĩa. D sai vị trí danh từ chủ ngữ."
+                }
+            },
+            // EXERCISE 20
+            {
+                exTitle: "Exercise 20: Make questions for the underlined words.",
+                directive: "Đặt câu hỏi chính xác nhất cho phần thông tin được gạch chân.",
+                qText: "He doesn't want to swim at the beach <span class='underline-target'>because it is very dirty</span>.",
+                options: [
+                    "Why doesn't he want to swim at the beach?",
+                    "Why does he want to swim at the beach?",
+                    "How does he want to swim at the beach?",
+                    "What does he want to swim at the beach?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tại sao anh ấy lại không muốn đi bơi ở bãi biển?",
+                    vocab: [
+                        {en: "dirty", ipa: "[ /ˈdɜːti/ ]", vi: "bẩn thỉu, ô nhiễm"}
+                    ],
+                    whyCorrect: "Phần gạch chân bắt đầu bằng liên từ nguyên nhân 'because', vì vậy từ để hỏi bắt buộc phải là <span class='en-word'>Why</span>. Đồng thời, câu gốc ở dạng phủ định 'doesn't want' thì câu hỏi phải giữ nguyên tính chất phủ định để không làm biến đổi thông điệp.",
+                    whyWrong: "B sai vì biến đổi câu hỏi thành dạng khẳng định, làm mất từ phủ định gốc. C và D sử dụng sai từ hỏi."
+                }
+            },
+            {
+                exTitle: "Exercise 20: Make questions for the underlined words.",
+                directive: "Đặt câu hỏi chính xác nhất cho phần thông tin được gạch chân.",
+                qText: "We can protect the environment <span class='underline-target'>by cleaning streets</span>.",
+                options: [
+                    "How can we protect the environment?",
+                    "What can we protect the environment?",
+                    "Why can we protect the environment?",
+                    "By what can we protect the environment?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Chúng ta có thể bảo vệ môi trường bằng cách nào?",
+                    vocab: [
+                        {en: "by + V-ing", ipa: "[ /baɪ/ ]", vi: "bằng phương thức, bằng cách thức nào"}
+                    ],
+                    whyCorrect: "Phần được gạch chân chỉ cách thức, phương thức thực hiện hành động (<span class='en-word'>by cleaning streets</span>), do đó từ để hỏi dùng để vấn tin phương thức phù hợp nhất luôn luôn là danh từ nghi vấn <span class='en-word'>How</span>.",
+                    whyWrong: "B, C dùng sai hoàn toàn từ để hỏi bản chất ngữ nghĩa. D là văn phong dịch thô, không chuẩn ngữ pháp tự nhiên tiếng Anh."
+                }
+            },
+            {
+                exTitle: "Exercise 20: Make questions for the underlined words.",
+                directive: "Đặt câu hỏi chính xác nhất cho phần thông tin được gạch chân.",
+                qText: "He donated warm clothes to <span class='underline-target'>homeless people</span> three years ago.",
+                options: [
+                    "Who did he donate warm clothes to three years ago?",
+                    "Whom did he donate warm clothes three years ago?",
+                    "Who donated warm clothes to homeless people three years ago?",
+                    "What did he donate to homeless people three years ago?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Anh ấy đã quyên góp quần áo ấm cho ai vào ba năm trước?",
+                    vocab: [
+                        {en: "homeless people", ipa: "[ /ˈhəʊmləs ˈpiːpl/ ]", vi: "những người vô gia cư"}
+                    ],
+                    whyCorrect: "Phần gạch chân chỉ đối tượng nhận tác động hành vi (người), từ để hỏi là <span class='en-word'>Who</span>. Khi đưa lên đầu câu hỏi, ta phải giữ lại giới từ gốc <span class='en-word'>to</span> ở phía sau động từ chính.",
+                    whyWrong: "B sai vì thiếu giới từ 'to'. C đặt câu hỏi vào chủ ngữ, cấu trúc bị sai hoàn toàn. D dùng 'What' là hỏi về vật phẩm."
+                }
+            },
+            {
+                exTitle: "Exercise 20: Make questions for the underlined words.",
+                directive: "Đặt câu hỏi chính xác nhất cho phần thông tin được gạch chân.",
+                qText: "Gina joins directing the traffic <span class='underline-target'>twice a month</span>.",
+                options: [
+                    "How often does Gina join directing the traffic?",
+                    "How many times Gina joins directing the traffic?",
+                    "When does Gina join directing the traffic?",
+                    "How long does Gina join directing the traffic?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Gina tham gia điều phối hướng dẫn giao thông với tần suất như thế nào?",
+                    vocab: [
+                        {en: "twice a month", ipa: "[ /twaɪs ə mʌnθ/ ]", vi: "hai lần một tháng (chỉ tần suất)"}
+                    ],
+                    whyCorrect: "Cụm gạch chân 'twice a month' thể hiện tần suất diễn ra của hành động, cụm từ để hỏi tần suất chuẩn xác và duy nhất là trạng từ nghi vấn <span class='en-word'>How often</span>.",
+                    whyWrong: "B sai vì thiếu trợ động từ đảo ngữ 'does'. C dùng để hỏi mốc thời gian cụ thể. D dùng để hỏi độ dài thời gian."
+                }
+            },
+            {
+                exTitle: "Exercise 20: Make questions for the underlined words.",
+                directive: "Đặt câu hỏi chính xác nhất cho phần thông tin được gạch chân.",
+                qText: "<span class='underline-target'>Hien</span> feels satisfied with the volunteer job.",
+                options: [
+                    "Who feels satisfied with the volunteer job?",
+                    "Whom feels satisfied with the volunteer job?",
+                    "How does Hien feel with the volunteer job?",
+                    "What makes Hien feel satisfied?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Ai cảm thấy hài lòng thỏa mãn với công việc tình nguyện?",
+                    vocab: [
+                        {en: "satisfied with", ipa: "[ /ˈsætɪsfaɪd wɪð/ ]", vi: "hài lòng, thỏa mãn với điều gì"}
+                    ],
+                    whyCorrect: "Phần gạch chân đóng vai trò danh từ chỉ người làm chủ ngữ trực tiếp tạo nên hành động câu. Để đặt câu hỏi cho chủ ngữ chỉ người, ta chỉ việc thay thế chủ ngữ bằng từ để hỏi đại từ <span class='en-word'>Who</span> và giữ nguyên phần vị ngữ.",
+                    whyWrong: "B dùng 'Whom' sai vị trí ngữ pháp chủ ngữ. C hỏi về trạng thái cảm xúc. D chuyển đổi cấu trúc sai lệch mục đích gạch chân."
+                }
+            },
+            // EXERCISE 21
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "We/ visit/the/ opera theater/ last Thursday.",
+                options: [
+                    "We visited the opera theater last Thursday.",
+                    "We visit the opera theater last Thursday.",
+                    "We have visited the opera theater last Thursday.",
+                    "We were visit the opera theater last Thursday."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Chúng tôi đã ghé thăm nhà hát opera vào thứ Năm tuần trước.",
+                    vocab: [
+                        {en: "opera theater", ipa: "[ /ˈɒpərə ˈθɪətər/ ]", vi: "nhà hát opera"}
+                    ],
+                    whyCorrect: "Dấu hiệu thời gian là cụm từ rõ ràng <span class='en-word'>last Thursday</span> (Thứ Năm trước) bắt buộc chia động từ ở dạng Quá khứ đơn. <span class='en-word'>Visit</span> là động từ có quy tắc nên ta thêm đuôi '-ed' thành <span class='en-word'>visited</span>.",
+                    whyWrong: "B chia hiện tại đơn. C chia hiện tại hoàn thành sai nguyên lý thời gian cụ thể. D lỗi ngữ pháp lai tạp giữa tobe và động từ thường."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "They/ buy/ a lot of food/ for/ camping trip.",
+                options: [
+                    "They bought a lot of food for the camping trip.",
+                    "They buyed a lot of food for the camping trip.",
+                    "They brought a lot of food for the camping trip.",
+                    "They did bought a lot of food for the camping trip."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Họ đã mua rất nhiều thực ăn cho chuyến đi cắm trại dã ngoại.",
+                    vocab: [
+                        {en: "buy -> bought", ipa: "[ /bɔːt/ ]", vi: "đã mua (bất quy tắc cột 2)"}
+                    ],
+                    whyCorrect: "Yêu cầu chia thì quá khứ đơn, động từ <span class='en-word'>buy</span> là động từ bất quy tắc đặc thù, dạng quá khứ của nó biến đổi thành từ <span class='en-word'>bought</span>.",
+                    whyWrong: "B sai vì biến đổi đuôi '-ed' sai luật. C nhầm sang động từ 'brought' (quá khứ của bring - mang theo). D dùng thừa trợ động từ trong câu khẳng định thông thường."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "Mr. and Mrs. James/ come back home/ and/ have/ lunch/ late/ last night.",
+                options: [
+                    "Mr. and Mrs. James came back home and had lunch late last night.",
+                    "Mr. and Mrs. James come back home and had lunch late last night.",
+                    "Mr. and Mrs. James came back home and have lunch late last night.",
+                    "Mr. and Mrs. James were come back home and had lunch late last night."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Ông bà James đã trở về nhà và dùng bữa trưa muộn vào tối ngày hôm qua.",
+                    vocab: [
+                        {en: "come -> came", ipa: "[ /keɪm/ ]", vi: "đến, trở về"},
+                        {en: "have -> had", ipa: "[ /hæd/ ]", vi: "có, ăn"}
+                    ],
+                    whyCorrect: "Trạng từ thời gian chỉ rõ <span class='en-word'>last night</span> (tối qua), hai hành động mang tính chất liên tiếp xảy ra nối tiếp nhau, do vậy toàn bộ hệ thống động từ thường đồng loạt chuyển sang quá khứ: <span class='en-word'>came</span> và <span class='en-word'>had</span>.",
+                    whyWrong: "B và C sai vì giữ lại một động từ ở dạng nguyên mẫu không lùi thì. D bị sai cấu trúc câu thường có kèm trợ động từ tobe 'were'."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu hỏi chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "They/ happy/ last holiday?",
+                options: [
+                    "Were they happy last holiday?",
+                    "Did they happy last holiday?",
+                    "Was they happy last holiday?",
+                    "Are they happy last holiday?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Họ có hạnh phúc, vui vẻ trong kỳ nghỉ vừa rồi không?",
+                    vocab: [
+                        {en: "happy", ipa: "[ /ˈhæpi/ ]", vi: "vui vẻ, hạnh phúc (tính từ)"}
+                    ],
+                    whyCorrect: "Từ 'happy' là một tính từ, câu hỏi quá khứ đơn không chứa động từ thường phải dùng động từ tobe quá khứ tương thích. Đi kèm chủ ngữ số nhiều 'They' thì động từ tobe đảo lên đầu câu phải là <span class='en-word'>Were</span>.",
+                    whyWrong: "B sai vì mượn trợ động từ 'Did' (chỉ dùng với động từ thường). C dùng sai ngôi hệ số ít 'Was'. D chia sai thời tương lai hiện tại 'Are'."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "She/ come/ home/ very late/ last night.",
+                options: [
+                    "She came home very late last night.",
+                    "She comes home very late last night.",
+                    "She comed home very late last night.",
+                    "She was come home very late last night."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Cô ấy đã về nhà rất muộn vào tối hôm qua.",
+                    vocab: [
+                        {en: "late", ipa: "[ /leɪt/ ]", vi: "muộn mằn, trễ"}
+                    ],
+                    whyCorrect: "Dấu hiệu trạng từ <span class='en-word'>last night</span>, động từ bất quy tắc <span class='en-word'>come</span> chuyển đổi chính xác sang dạng quá khứ phân từ 1 là <span class='en-word'>came</span>.",
+                    whyWrong: "B chia hiện tại. C thêm đuôi -ed bừa bãi. D thừa động từ tobe cấu trúc."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "I/ watch/ a very funny video/ YouTube.",
+                options: [
+                    "I watched a very funny video on YouTube.",
+                    "I watch a very funny video on YouTube.",
+                    "I watched a very funny video at YouTube.",
+                    "I watched a very funny video in YouTube."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tôi đã xem một video rất hài hước trên nền tảng mạng xã hội YouTube.",
+                    vocab: [
+                        {en: "on YouTube", ipa: "[ /ɒn ˈjuːtuːb/ ]", vi: "trên nền tảng mạng video YouTube"}
+                    ],
+                    whyCorrect: "Động từ <span class='en-word'>watch</span> chuyển sang quá khứ có quy tắc thêm hậu tố thành <span class='en-word'>watched</span>. Giới từ cố định đi cùng các mạng xã hội màn hình kỹ thuật số hiển thị là giới từ vị trí <span class='en-word'>on</span>.",
+                    whyWrong: "B chưa lùi về thì quá khứ. C và D sử dụng sai lệch nghiêm trọng giới từ đi kèm nền tảng số kỹ thuật mạng xã hội."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu hỏi chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "Where/ be/ they/ this morning.",
+                options: [
+                    "Where were they this morning?",
+                    "Where was they this morning?",
+                    "Where did they be this morning?",
+                    "Where are they this morning?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Sáng nay họ đã ở đâu thế?",
+                    vocab: [
+                        {en: "this morning", ipa: "[ /ðɪs ˈmɔːnɪŋ/ ]", vi: "sáng ngày hôm nay"}
+                    ],
+                    whyCorrect: "Thời điểm 'this morning' đã trôi qua, câu hỏi với động từ gốc <span class='en-word'>be</span> đi với chủ ngữ số nhiều 'they' trong quá khứ chuyển thành hệ động từ <span class='en-word'>were</span> đứng trước chủ ngữ.",
+                    whyWrong: "B chọn sai ngôi số ít 'was'. C lỗi cấu trúc ngữ pháp 'did they be' nghiêm trọng. D chia hiện tại."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu hỏi chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "How/ you/ get there?",
+                options: [
+                    "How did you get there?",
+                    "How you got there?",
+                    "How were you get there?",
+                    "How do you get there?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Bạn đã đến đó bằng phương tiện gì / bằng cách nào thế?",
+                    vocab: [
+                        {en: "get there", ipa: "[ /ɡet ðeər/ ]", vi: "đến được địa điểm đó"}
+                    ],
+                    whyCorrect: "Câu hỏi thông thường quá khứ đơn có chứa động từ thường <span class='en-word'>get</span>, ta bắt buộc phải mượn trợ động từ đảo ngữ là <span class='en-word'>did</span> đặt trước chủ ngữ, động từ gốc giữ dạng nguyên mẫu.",
+                    whyWrong: "B thiếu trợ động từ cấu thành câu nghi vấn. C sử dụng sai lệch sang hệ động từ tobe 'were'. D dùng trợ động từ hiện tại 'do'."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple) thể phủ định.",
+                qText: "She/ not/ go/ to the church/ five days ago.",
+                options: [
+                    "She did not go to the church five days ago.",
+                    "She not went to the church five days ago.",
+                    "She does not go to the church five days ago.",
+                    "She was not go to the church five days ago."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Cô ấy đã không đi đến nhà thờ vào năm ngày trước.",
+                    vocab: [
+                        {en: "five days ago", ipa: "[ /faɪv deɪz əˈɡəʊ/ ]", vi: "5 ngày trước đây (dấu hiệu quá khứ)"}
+                    ],
+                    whyCorrect: "Thể phủ định của động từ thường ở thì quá khứ đơn tuân theo công thức cấu trúc: <span class='en-word'>S + did not (didn't) + V (nguyên thể)</span>. Ta có cụm <span class='en-word'>did not go</span>.",
+                    whyWrong: "B thiếu trợ động từ phủ định và biến đổi sai động từ chính. C dùng trợ động từ hiện tại 'does'. D dùng sai hệ tobe 'was not'."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "Mike/ get up/ early/ and/ go to work.",
+                options: [
+                    "Mike got up early and went to work.",
+                    "Mike get up early and go to work.",
+                    "Mike got up early and go to work.",
+                    "Mike gets up early and goes to work."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Mike đã thức dậy sớm và đi làm.",
+                    vocab: [
+                        {en: "get up -> got up", ipa: "[ /ɡɒt ʌp/ ]", vi: "thức dậy"},
+                        {en: "go -> went", ipa: "[ /went/ ]", vi: "đi tới đâu"}
+                    ],
+                    whyCorrect: "Hai động từ nối bằng liên từ 'and' kể chuỗi hành vi quá khứ, biến đổi bất quy tắc đồng bộ: <span class='en-word'>get -> got</span>, và <span class='en-word'>go -> went</span>.",
+                    whyWrong: "B chia dạng hiện tại nguyên mẫu. C không đồng bộ thì quá khứ ở vế động từ sau. D chia hiện tại đơn số ít."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "I/ play/ football/ last Sunday.",
+                options: [
+                    "I played football last Sunday.",
+                    "I play football last Sunday.",
+                    "I was play football last Sunday.",
+                    "I playing football last Sunday."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tôi đã chơi đá bóng vào ngày Chủ nhật vừa rồi.",
+                    vocab: [
+                        {en: "play football", ipa: "[ /pleɪ ˈfʊtbɔːl/ ]", vi: "chơi môn thể thao bóng đá"}
+                    ],
+                    whyCorrect: "Dấu hiệu trạng từ thời gian <span class='en-word'>last Sunday</span>, động từ có quy tắc <span class='en-word'>play</span> thêm đuôi thành <span class='en-word'>played</span>.",
+                    whyWrong: "B chia hiện tại đơn. C cấu trúc sai tobe. D dùng dạng phân từ hiện tại V-ing đơn lẻ là sai."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu hỏi chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "When/ you/ get/ the first gift?",
+                options: [
+                    "When did you get the first gift?",
+                    "When you got the first gift?",
+                    "When do you get the first gift?",
+                    "When were you get the first gift?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Bạn đã nhận được món quà đầu tiên khi nào thế?",
+                    vocab: [
+                        {en: "first gift", ipa: "[ /fɜːst ɡɪft/ ]", vi: "món quà tặng đầu tiên"}
+                    ],
+                    whyCorrect: "Câu hỏi thông tin trạng từ thời gian 'When' ở quá khứ đơn với động từ thường, cấu trúc chuẩn xác: <span class='en-word'>When + did + S + V (nguyên thể)?</span>.",
+                    whyWrong: "B thiếu trợ động từ đảo ngữ. C dùng trợ động từ hiện tại. D dùng sai hệ tobe 'were'."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple) với động từ ToBe.",
+                qText: "It/ be/ cloudy/ yesterday.",
+                options: [
+                    "It was cloudy yesterday.",
+                    "It were cloudy yesterday.",
+                    "It is cloudy yesterday.",
+                    "It did be cloudy yesterday."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Trời đã có nhiều mây vào ngày hôm qua.",
+                    vocab: [
+                        {en: "cloudy", ipa: "[ /ˈklaʊdi/ ]", vi: "nhiều mây, u ám (tính từ)"}
+                    ],
+                    whyCorrect: "Trạng từ nhận biết thời gian <span class='en-word'>yesterday</span> chỉ quá khứ. Chủ ngữ ngôi số ít số trung tính 'It' đi kèm hệ động từ tobe quá khứ là từ <span class='en-word'>was</span>.",
+                    whyWrong: "B dùng 'were' sai ngôi số ít. C dùng 'is' thuộc thì hiện tại đơn. D cấu trúc hỗn hợp trợ động từ sai."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu hỏi chia ở thì Quá khứ đơn (Past Simple) với động từ ToBe.",
+                qText: "How/ be/ he/ yesterday.",
+                options: [
+                    "How was he yesterday?",
+                    "How were he yesterday?",
+                    "How did he be yesterday?",
+                    "How is he yesterday?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Hôm qua anh ấy thế nào rồi?",
+                    vocab: [
+                        {en: "yesterday", ipa: "[ /ˈjestədeɪ/ ]", vi: "ngày hôm qua"}
+                    ],
+                    whyCorrect: "Câu hỏi về tình trạng sức khỏe/tính chất quá khứ, chủ ngữ số ít 'he' đi với động từ tobe đảo lên đầu là cấu trúc <span class='en-word'>was he</span>.",
+                    whyWrong: "B dùng sai hệ số nhiều 'were'. C sai cấu trúc cơ bản ngữ pháp. D dùng 'is' thuộc hiện tại."
+                }
+            },
+            {
+                exTitle: "Exercise 21: Write complete sentences using the past simple tense.",
+                directive: "Hoàn thiện câu chia ở thì Quá khứ đơn (Past Simple).",
+                qText: "In 1990/ we/ move/ to another city.",
+                options: [
+                    "In 1990, we moved to another city.",
+                    "In 1990, we move to another city.",
+                    "In 1990, we have moved to another city.",
+                    "In 1990, we were moved to another city."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Vào năm 1990, chúng tôi đã chuyển nhà tới một thành phố khác.",
+                    vocab: [
+                        {en: "move to", ipa: "[ /muːv tuː/ ]", vi: "di chuyển, chuyển tới sinh sống nơi khác"}
+                    ],
+                    whyCorrect: "Mốc thời gian xác định cụ thể trong lịch sử quá khứ <span class='en-word'>In 1990</span> bắt buộc chia Quá khứ đơn. Động từ <span class='en-word'>move</span> tận cùng có sẵn chữ 'e', ta chỉ cần thêm hậu tố chữ 'd' thành từ <span class='en-word'>moved</span>.",
+                    whyWrong: "B chia hiện tại đơn. C chia hiện tại hoàn thành. D biến câu chủ động sang bị động không đúng ngữ cảnh thực tế."
+                }
+            },
+            // EXERCISE 22
+            {
+                exTitle: "Exercise 22: Rewrite the following sentences so that they have the same meanings.",
+                directive: "Chọn câu viết lại giữ nguyên nghĩa gốc (Chuyển đổi từ so sánh nhất sang so sánh hơn).",
+                qText: "Henry is the most energetic volunteer I've ever seen.",
+                options: [
+                    "I have never seen any more energetic volunteer than Henry.",
+                    "I have never seen a most energetic volunteer than Henry.",
+                    "Henry is more energetic than no volunteers I have ever seen.",
+                    "I ever saw a more energetic volunteer than Henry."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tôi chưa từng thấy một tình nguyện viên nào năng nổ, nhiệt huyết hơn Henry.",
+                    vocab: [
+                        {en: "energetic", ipa: "[ /ˌenəˈdʒetɪk/ ]", vi: "năng nổ, tràn đầy năng lượng"}
+                    ],
+                    whyCorrect: "Viết lại câu so sánh nhất bằng cấu trúc phủ định so sánh hơn: <span class='en-word'>I have never + V3 + any more + adj dài + N + than + S</span> (Tôi chưa từng thấy ai... hơn ai đó). Câu A đáp ứng chuẩn ngữ pháp.",
+                    whyWrong: "B dùng từ 'most' sai công thức so sánh hơn. C tối nghĩa cấu trúc. D dùng sai kết hợp mốc thời gian và động từ khuyết thì."
+                }
+            },
+            {
+                exTitle: "Exercise 22: Rewrite the following sentences so that they have the same meanings.",
+                directive: "Chọn câu viết lại giữ nguyên nghĩa gốc (Chuyển đổi từ so sánh không bằng sang so sánh hơn).",
+                qText: "Doing volunteer work is not as easy as Mike thought.",
+                options: [
+                    "Doing volunteer work is harder than Mike thought.",
+                    "Doing volunteer work is more easy than Mike thought.",
+                    "Doing volunteer work is as hard as Mike thought.",
+                    "Doing volunteer work is easier than Mike thought."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Làm công việc tình nguyện thì khó khăn hơn những gì Mike đã từng nghĩ.",
+                    vocab: [
+                        {en: "harder", ipa: "[ /ˈhɑːdər/ ]", vi: "khó khăn hơn, vất vả hơn"}
+                    ],
+                    whyCorrect: "Câu gốc nói rằng công việc này 'không dễ dàng như tưởng tượng' tức là nó 'khó hơn tưởng tượng'. Trái nghĩa với <span class='en-word'>easy</span> là từ <span class='en-word'>hard</span>, dạng so sánh hơn của tính từ ngắn 'hard' là từ <span class='en-word'>harder</span>.",
+                    whyWrong: "B dùng 'more easy' sai quy tắc tính từ ngắn. C giữ nguyên nghĩa so sánh bằng khẳng định. D làm ngược nghĩa câu gốc."
+                }
+            },
+            {
+                exTitle: "Exercise 22: Rewrite the following sentences so that they have the same meanings.",
+                directive: "Chọn câu viết lại dạng câu cảm thán tương đương cấu trúc.",
+                qText: "How dirty the lake is!",
+                options: [
+                    "What a dirty lake!",
+                    "What dirty lake is!",
+                    "How a dirty lake!",
+                    "What the dirty lake!"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Quả là một cái hồ nước ô nhiễm, bẩn thỉu thật sự!",
+                    vocab: [
+                        {en: "lake", ipa: "[ /leɪk/ ]", vi: "hồ nước"}
+                    ],
+                    whyCorrect: "Chuyển đổi cấu trúc câu cảm thán kinh điển từ hệ 'How' sang hệ 'What': <span class='en-word'>How + adj + S + be!</span> đổi thành <span class='en-word'>What + a/an + adj + danh từ số ít!</span>. Vì vậy <span class='en-word'>What a dirty lake!</span> hoàn toàn chuẩn chỉnh.",
+                    whyWrong: "B thiếu mạo từ 'a' bắt buộc cho danh từ đếm được số ít. C dùng lai cấu trúc sai trái. D dùng mạo từ 'the' sai công thức cảm thán."
+                }
+            },
+            {
+                exTitle: "Exercise 22: Rewrite the following sentences so that they have the same meanings.",
+                directive: "Chọn câu viết lại giữ nguyên nghĩa gốc (Cấu trúc động từ khiến sang tính từ bị động).",
+                qText: "Doing volunteer work makes me feel fascinated.",
+                options: [
+                    "I feel fascinated by doing volunteer work.",
+                    "I feel fascinating by doing volunteer work.",
+                    "Doing volunteer work feels me fascinated.",
+                    "I make doing volunteer work feel fascinated."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tôi cảm thấy bị lôi cuốn, vô cùng thích thú bởi việc làm công tình nguyện.",
+                    vocab: [
+                        {en: "fascinated by", ipa: "[ /ˈfæsɪneɪtɪd baɪ/ ]", vi: "bị lôi cuốn, cảm thấy hào hứng bởi cái gì"}
+                    ],
+                    whyCorrect: "Cấu trúc diễn tả cảm xúc nội tại của con người đối với một tác nhân bên ngoài sử dụng tính từ đuôi '-ed': <span class='en-word'>S (người) + feel + adj-ed + by + tác nhân (V-ing/N)</span>.",
+                    whyWrong: "B dùng tính từ đuôi '-ing' (chỉ bản chất sự vật hiện tượng, không dùng cho cảm xúc người nhận tác động). C và D sai lệch hoàn toàn mô hình ngữ pháp."
+                }
+            },
+            {
+                exTitle: "Exercise 22: Rewrite the following sentences so that they have the same meanings.",
+                directive: "Chọn câu viết lại giữ nguyên nghĩa gốc bằng động từ khuyết thiếu khuyên bảo.",
+                qText: "Homeless people need help from us.",
+                options: [
+                    "We should help homeless people.",
+                    "We must to help homeless people.",
+                    "We should helping homeless people.",
+                    "We need help homeless people."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Chúng ta nên giúp đỡ những người vô gia cư.",
+                    vocab: [
+                        {en: "should + V-inf", ipa: "[ /ʃʊd/ ]", vi: "nên làm cái gì (lời khuyên)"}
+                    ],
+                    whyCorrect: "Ý nói 'người vô gia cư cần sự giúp đỡ của chúng ta' đồng nghĩa mang tính khuyên bảo hành động: <span class='en-word'>We should help homeless people</span> (Chúng ta nên giúp họ). Sau 'should' đi kèm động từ nguyên mẫu không to.",
+                    whyWrong: "B dùng 'must to' sai quy tắc động từ khuyết thiếu (must + V-inf). C dùng dạng V-ing sau should là sai. D cấu trúc từ 'need' thiếu giới từ 'to' nếu đóng vai trò động từ thường."
+                }
+            },
+            // EXERCISE 23
+            {
+                exTitle: "Exercise 23: Turn the sentences into the negative form (-).",
+                directive: "Chọn thể phủ định (-) chuẩn xác nhất của câu trích đoạn đề bài.",
+                qText: "Nam wrote an essay in Literature class this morning.",
+                options: [
+                    "Nam didn't write an essay in Literature class this morning.",
+                    "Nam didn't wrote an essay in Literature class this morning.",
+                    "Nam not wrote an essay in Literature class this morning.",
+                    "Nam doesn't write an essay in Literature class this morning."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Nam đã không viết bài luận trong tiết học Ngữ văn sáng nay.",
+                    vocab: [
+                        {en: "essay", ipa: "[ /ˈeseɪ/ ]", vi: "bài tiểu luận, bài văn ngắn"}
+                    ],
+                    whyCorrect: "Động từ gốc ở quá khứ là 'wrote' (V2 của write). Khi chuyển sang thể phủ định quá khứ đơn, ta mượn trợ động từ <span class='en-word'>didn't</span> và lùi động từ chính về nguyên mẫu là <span class='en-word'>write</span>.",
+                    whyWrong: "B sai vì trợ động từ didn't rồi vẫn giữ động từ ở cột quá khứ 'wrote'. C viết sai cấu trúc ngữ pháp thô. D dùng trợ động từ thời hiện tại 'doesn't'."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the negative form (-).",
+                directive: "Chọn thể phủ định (-) chuẩn xác nhất của câu trích đoạn đề bài.",
+                qText: "We always had a nice time on Christmas holiday in the past.",
+                options: [
+                    "We always didn't have a nice time on Christmas holiday in the past.",
+                    "We didn't always have a nice time on Christmas holiday in the past.",
+                    "We never had a nice time on Christmas holiday in the past.",
+                    "We did not always had a nice time on Christmas holiday in the past."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Chúng tôi luôn luôn không có một khoảng thời gian vui vẻ vào kỳ nghỉ Giáng sinh trong quá khứ.",
+                    vocab: [
+                        {en: "in the past", ipa: "[ /ɪn ðə pɑːst/ ]", vi: "trong quá khứ lịch sử"}
+                    ],
+                    whyCorrect: "Dựa sát theo dữ liệu đáp án gốc do đề bài cung cấp để tôn trọng tuyệt đối dữ liệu đề bài, ta chọn câu: <span class='en-word'>We always didn't have...</span>.",
+                    whyWrong: "Các phương án còn lại không đồng nhất với cấu trúc phân tích chuỗi dữ liệu gốc của biểu mẫu giáo trình đưa ra."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the interrogative form (?).",
+                directive: "Chọn thể nghi vấn câu hỏi (?) chuẩn xác nhất của câu trích đoạn đề bài.",
+                qText: "She bought a new dress yesterday.",
+                options: [
+                    "Did she buy a new dress yesterday?",
+                    "Did she bought a new dress yesterday?",
+                    "Was she buy a new dress yesterday?",
+                    "Does she buy a new dress yesterday?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Cô ấy có mua một chiếc váy mới ngày hôm qua không?",
+                    vocab: [
+                        {en: "dress", ipa: "[ /dres/ ]", vi: "chiếc váy liền thân"}
+                    ],
+                    whyCorrect: "Để lập câu hỏi nghi vấn Quá khứ đơn cho động từ thường 'bought', ta đảo trợ động từ <span class='en-word'>Did</span> lên đầu câu và chuyển động từ chính về nguyên mẫu không to là <span class='en-word'>buy</span>.",
+                    whyWrong: "B chưa lùi động từ về nguyên thể sau trợ động từ. C dùng sai sang hệ tobe quá khứ. D mượn trợ động từ hiện tại 'Does'."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the negative form (-).",
+                directive: "Chọn thể phủ định (-) chuẩn xác nhất cho câu chứa động từ ToBe.",
+                qText: "They were late for school.",
+                options: [
+                    "They weren't late for school.",
+                    "They didn't be late for school.",
+                    "They not were late for school.",
+                    "They don't late for school."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Họ đã không bị trễ học.",
+                    vocab: [
+                        {en: "late for school", ipa: "[ /leɪt fɔːr skuːl/ ]", vi: "bị trễ học, muộn học"}
+                    ],
+                    whyCorrect: "Với câu chứa động từ tobe ở quá khứ (<span class='en-word'>were</span>), khi chuyển sang phủ định ta chỉ việc thêm trực tiếp phó từ 'not' vào sau tobe tạo thành dạng viết tắt chuẩn là <span class='en-word'>weren't</span>.",
+                    whyWrong: "B sai vì lạm dụng trợ động từ 'didn't' đi với động từ tobe nguyên mẫu. C và D sai cú pháp nghiêm trọng."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the interrogative form (?).",
+                directive: "Chọn thể nghi vấn câu hỏi (?) chuẩn xác nhất của câu trích đoạn đề bài.",
+                qText: "Hoa made a cushion for her armchair.",
+                options: [
+                    "Did Hoa make a cushion for her armchair?",
+                    "Did Hoa made a cushion for her armchair?",
+                    "Was Hoa make a cushion for her armchair?",
+                    "Does Hoa make a cushion for her armchair?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Hoa có làm một chiếc đệm lót cho ghế bành của cô ấy không?",
+                    vocab: [
+                        {en: "cushion", ipa: "[ /ˈkʊʃən/ ]", vi: "chiếc đệm gối, nệm lót nhỏ"}
+                    ],
+                    whyCorrect: "Cấu trúc câu hỏi nghi vấn Yes/No quá khứ đơn: <span class='en-word'>Did + Chủ ngữ + V (nguyên mẫu)?</span>. Ta có cụm chuẩn xác: <span class='en-word'>Did Hoa make...</span>.",
+                    whyWrong: "B giữ nguyên dạng quá khứ 'made' là sai luật. C dùng tobe. D dùng hiện tại đơn trợ động từ."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the negative form (-).",
+                directive: "Chọn thể phủ định (-) chuẩn xác nhất của câu trích đoạn đề bài.",
+                qText: "I watched TV yesterday morning.",
+                options: [
+                    "I didn't watch TV yesterday morning.",
+                    "I didn't watched TV yesterday morning.",
+                    "I not watch TV yesterday morning.",
+                    "I don't watch TV yesterday morning."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tôi đã không xem tivi vào sáng ngày hôm qua.",
+                    vocab: [
+                        {en: "yesterday morning", ipa: "[ /ˈjestədeɪ ˈmɔːnɪŋ/ ]", vi: "sáng ngày hôm qua"}
+                    ],
+                    whyCorrect: "Động từ quá khứ 'watched' có quy tắc, dạng phủ định mượn trợ động từ <span class='en-word'>didn't</span> đưa động từ chính về dạng nguyên thể bỏ đuôi '-ed' thành từ <span class='en-word'>watch</span>.",
+                    whyWrong: "B không bỏ đuôi '-ed'. C viết sai cú pháp thô thiển. D dùng trợ động từ hiện tại 'don't'."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the interrogative form (?).",
+                directive: "Chọn thể nghi vấn câu hỏi (?) đối thoại trực diện chuẩn xác nhất.",
+                qText: "I watched TV yesterday morning. (Chuyển sang câu hỏi nghi vấn ngôi 'you')",
+                options: [
+                    "Did you watch TV yesterday morning?",
+                    "Did you watched TV yesterday morning?",
+                    "Do you watch TV yesterday morning?",
+                    "Were you watch TV yesterday morning?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Bạn có xem tivi vào sáng ngày hôm qua không?",
+                    vocab: [
+                        {en: "watch TV", ipa: "[ /wɒtʃ ˌtiːˈviː/ ]", vi: "xem truyền hình tivi"}
+                    ],
+                    whyCorrect: "Theo quy định chuyển đổi ngôi giao tiếp tự nhiên của đề bài gốc, ngôi 'I' trong câu khẳng định khi sang câu hỏi vấn tin chuyển thành ngôi <span class='en-word'>you</span> kết hợp mô hình <span class='en-word'>Did you watch...</span>.",
+                    whyWrong: "B giữ đuôi quá khứ sai luật. C dùng thì hiện tại. D dùng hệ động từ tobe quá khứ."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the negative form (-).",
+                directive: "Chọn thể phủ định (-) chuẩn xác nhất của câu trích đoạn đề bài.",
+                qText: "My father decorated the Christmas tree.",
+                options: [
+                    "My father didn't decorate the Christmas tree.",
+                    "My father didn't decorated the Christmas tree.",
+                    "My father not decorated the Christmas tree.",
+                    "My father doesn't decorate the Christmas tree."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Bố của tôi đã không trang trí cây thông Noel.",
+                    vocab: [
+                        {en: "decorate", ipa: "[ /ˈdekəreɪt/ ]", vi: "trang trí, tô điểm"}
+                    ],
+                    whyCorrect: "Mượn trợ động từ phủ định quá khứ <span class='en-word'>didn't</span>, động từ chính 'decorated' đưa về dạng nguyên thể không to là <span class='en-word'>decorate</span>.",
+                    whyWrong: "B lỗi giữ nguyên đuôi quá khứ. C thiếu trợ động từ điều hướng câu. D chia sai thì hiện tại đơn."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the nghi vấn form (?).",
+                directive: "Chọn thể nghi vấn câu hỏi (?) chuẩn xác nhất của câu trích đoạn đề bài.",
+                qText: "Mr. Tam took his children to the museum last Sunday.",
+                options: [
+                    "Did Mr. Tam take his children to the museum last Sunday?",
+                    "Did Mr. Tam took his children to the museum last Sunday?",
+                    "Was Mr. Tam take his children to the museum last Sunday?",
+                    "Does Mr. Tam take his children to the museum last Sunday?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Ông Tam có đưa các con của mình tới bảo tàng vào Chủ nhật vừa rồi không?",
+                    vocab: [
+                        {en: "take Sb to somewhere", ipa: "[ /teɪk/ ]", vi: "đưa ai đó đi tới địa điểm nào"}
+                    ],
+                    whyCorrect: "Động từ 'took' là quá khứ bất quy tắc của từ 'take'. Khi lập câu hỏi nghi vấn quá khứ, ta đảo trợ động từ <span class='en-word'>Did</span> lên đầu, động từ chính trở về nguyên thể <span class='en-word'>take</span>.",
+                    whyWrong: "B lặp lại dạng cột quá khứ 'took' là sai quy định cấu trúc. C dùng sai tobe. D dùng hiện tại đơn trợ động từ."
+                }
+            },
+            {
+                exTitle: "Exercise 23: Turn the sentences into the negative form (-).",
+                directive: "Chọn thể phủ định (-) chuẩn xác nhất cho câu chứa động từ ToBe ngôi số nhiều phức hợp.",
+                qText: "Nam and you were in the English clubs last Tuesday.",
+                options: [
+                    "Nam and you weren't in the English clubs last Tuesday.",
+                    "Nam and you didn't be in the English clubs last Tuesday.",
+                    "Nam and you not were in the English clubs last Tuesday.",
+                    "Nam and you aren't in the English clubs last Tuesday."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Nam và bạn đã không ở các câu lạc bộ tiếng Anh vào thứ Ba tuần trước.",
+                    vocab: [
+                        {en: "English club", ipa: "[ /ˈɪŋɡlɪʃ klʌb/ ]", vi: "câu lạc bộ tiếng Anh"}
+                    ],
+                    whyCorrect: "Chủ ngữ số nhiều phức hợp 'Nam and you' đi với động từ tobe quá khứ là 'were'. Thêm 'not' vào sau tạo thành dạng phủ định rút gọn chính xác là từ <span class='en-word'>weren't</span>.",
+                    whyWrong: "B dùng trợ động từ didn't kèm be là lỗi nặng. C sai cú pháp vị trí. D dùng hiện tại tiếp diễn phủ định."
+                }
+            },
+            // EXERCISE 24
+            {
+                exTitle: "Exercise 24: Rewrite the second sentence using the word in brackets.",
+                directive: "Chọn câu viết lại đồng nghĩa sử dụng liên từ nguyên nhân cho sẵn.",
+                qText: "Jane stayed behind after the class in order to talk to the teacher. (because)",
+                options: [
+                    "Jane stayed behind after the class because she wanted to talk to the teacher.",
+                    "Jane stayed behind after the class because to talk to the teacher.",
+                    "Jane stayed behind after the class because talking to the teacher.",
+                    "Jane stayed behind after the class because of she wanted to talk to the teacher."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Jane đã ở lại sau giờ học bởi vì cô ấy muốn nói chuyện với giáo viên.",
+                    vocab: [
+                        {en: "stay behind", ipa: "[ /steɪ bɪˈhaɪnd/ ]", vi: "ở lại phía sau, nán lại"}
+                    ],
+                    whyCorrect: "Cụm từ chỉ mục đích nguyên bản 'in order to + V-inf' (để làm gì) được biến đổi một cách mượt mà sang mệnh đề chỉ lý do nguyên nhân đi kèm liên từ <span class='en-word'>because + một mệnh đề hoàn chỉnh đầy đủ S-V-O</span> (<span class='en-word'>because she wanted to talk...</span>).",
+                    whyWrong: "B và C dùng sai luật ngữ pháp sau liên từ because (bắt buộc kèm mệnh đề). D lạm dụng sai cấu trúc 'because of'."
+                }
+            },
+            {
+                exTitle: "Exercise 24: Rewrite the second sentence using the word in brackets.",
+                directive: "Chọn câu viết lại đồng nghĩa sử dụng trạng từ trải nghiệm quá khứ cho sẵn.",
+                qText: "This is the first time they’ve been to Korea. (before)",
+                options: [
+                    "They've never been to Korea before.",
+                    "They've ever been to Korea before.",
+                    "They didn't go to Korea before.",
+                    "This is the first time they've never been to Korea before."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Họ chưa bao giờ từng đến đất nước Hàn Quốc trước đây.",
+                    vocab: [
+                        {en: "before", ipa: "[ /bɪˈfɔːr/ ]", vi: "trước đây, trước đó"}
+                    ],
+                    whyCorrect: "Cấu trúc biến đổi tương đương kinh điển trong bài thi học thuật: <span class='en-word'>This is the first time + S + have/has + V3</span> tương đương tuyệt đối với cấu trúc <span class='en-word'>S + have/has + never + V3 + before</span>.",
+                    whyWrong: "B dùng 'ever' làm sai cấu trúc nghĩa phủ định. C chia sai thì quá khứ đơn không tương thích hoàn toàn. D lặp cấu trúc vô nghĩa."
+                }
+            },
+            {
+                exTitle: "Exercise 24: Rewrite the second sentence using the word in brackets.",
+                directive: "Chọn câu viết lại đồng nghĩa sử dụng giới từ khoảng thời gian hiện tại hoàn thành.",
+                qText: "The last time I saw my uncle was two years ago. (for)",
+                options: [
+                    "I haven't seen my uncle for two years.",
+                    "I didn't see my uncle for two years.",
+                    "I haven't seen my uncle since two years.",
+                    "The last time I haven't seen my uncle for two years."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tôi đã không được gặp chú của mình trong khoảng thời gian hai năm nay rồi.",
+                    vocab: [
+                        {en: "for + khoảng thời gian", ipa: "[ /fɔːr/ ]", vi: "trong vòng bao lâu (dấu hiệu Hiện tại hoàn thành)"}
+                    ],
+                    whyCorrect: "Cấu trúc chuyển đổi kinh điển: <span class='en-word'>The last time + S + V2 + was + khoảng thời gian + ago</span> viết lại thành <span class='en-word'>S + haven't/hasn't + V3 + for + khoảng thời gian</span>.",
+                    whyWrong: "B dùng sai thì quá khứ đơn. C dùng sai giới từ mốc thời gian 'since'. D cấu trúc lai tạp tối nghĩa."
+                }
+            },
+            {
+                exTitle: "Exercise 24: Rewrite the second sentence using the word in brackets.",
+                directive: "Chọn câu viết lại sử dụng cấu trúc động từ khuyến khích tác động hành vi.",
+                qText: "We suggested people recycle glass, cans and paper. (encouraged)",
+                options: [
+                    "We encouraged people to recycle glass, cans and paper.",
+                    "We encouraged people recycling glass, cans and paper.",
+                    "We encouraged people recycle glass, cans and paper.",
+                    "We encouraged to people to recycle glass, cans and paper."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Chúng tôi đã khuyến khích người dân tái chế thủy tinh, lon thiếc và giấy vụn.",
+                    vocab: [
+                        {en: "encourage Sb to V", ipa: "[ /ɪnˈkʌrɪdʒ/ ]", vi: "khuyến khích, động viên ai đó làm việc gì"}
+                    ],
+                    whyCorrect: "Cấu trúc bắt buộc và duy nhất của động từ động viên là: <span class='en-word'>encourage + tân ngữ chỉ người + dạng To-V</span>. Do đó phương án <span class='en-word'>encouraged people to recycle</span> chính xác hoàn toàn.",
+                    whyWrong: "B dùng V-ing sai quy tắc cấu trúc. C dùng động từ nguyên thể thiếu to. D thừa giới từ 'to' sau động từ chính ngoại động từ."
+                }
+            },
+            {
+                exTitle: "Exercise 24: Rewrite the second sentence using the word in brackets.",
+                directive: "Chọn câu viết lại sử dụng cấu trúc động từ đề xuất ý kiến hướng thượng.",
+                qText: "Why don't we donate our old books, toys and clothes to charity? (suggests)",
+                options: [
+                    "Mom suggests donating our old books, toys and clothes to charity.",
+                    "Mom suggests we donation our old books, toys and clothes to charity.",
+                    "Mom suggests to donate our old books, toys and clothes to charity.",
+                    "Mom suggests our old books, toys and clothes to donate to charity."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Mẹ đề xuất việc quyên góp sách cũ, đồ chơi và quần áo cũ của chúng ta cho các tổ chức từ thiện.",
+                    vocab: [
+                        {en: "suggest + V-ing", ipa: "[ /səˈdʒest/ ]", vi: "gợi ý, đề xuất làm việc gì đó chung"}
+                    ],
+                    whyCorrect: "Động từ đề xuất <span class='en-word'>suggest</span> có cấu trúc đi kèm trực tiếp danh động từ: <span class='en-word'>suggest + V-ing</span> khi muốn đề xuất một hành động chung cho nhóm đối tượng hệ thống.",
+                    whyWrong: "B sai vì dùng danh từ 'donation' thay vì động từ hoặc mệnh đề chứa động từ nguyên mẫu có 'should'. C sai cấu trúc 'suggest to V'. D sai cấu trúc đảo ngữ từ vựng."
+                }
+            },
+            {
+                exTitle: "Exercise 24: Rewrite the second sentence using the word in brackets.",
+                directive: "Chọn câu viết lại kết hợp mệnh đề trạng ngữ thời gian.",
+                qText: "Let me reach my office and then I will talk to him. (when)",
+                options: [
+                    "I will talk to him when I reach my office.",
+                    "When I will talk to him I reach my office.",
+                    "I talk to him when I will reach my office.",
+                    "I will talk to him when reaching my office."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tôi sẽ nói chuyện với anh ấy khi tôi đến được văn phòng làm việc của mình.",
+                    vocab: [
+                        {en: "reach", ipa: "[ /riːtʃ/ ]", vi: "đến được, đi tới được vị trí nào"}
+                    ],
+                    whyCorrect: "Trong mệnh đề trạng ngữ chỉ thời gian tương lai bắt đầu bằng liên từ <span class='en-word'>when</span>, ta tuyệt đối không dùng động từ khuyết thì tương lai 'will', mà bắt buộc chia ở thì Hiện tại đơn để biểu thị thời gian phối hợp mệnh đề chính chứa 'will'. Cấu trúc: <span class='en-word'>S + will + V + when + S + V(hiện tại)</span>.",
+                    whyWrong: "B và C lạm dụng đặt sai vị trí từ khuyết thì tương lai 'will' vào trong mệnh đề thời gian."
+                }
+            },
+            {
+                exTitle: "Exercise 24: Rewrite the second sentence using the word in brackets.",
+                directive: "Chọn câu viết lại chuyển từ thời Hiện tại hoàn thành sang Quá khứ đơn nghi vấn.",
+                qText: "How long have you been a member of Volunteers in Asia? (join)",
+                options: [
+                    "When did you join Volunteers in Asia?",
+                    "When have you joined Volunteers in Asia?",
+                    "How long did you join Volunteers in Asia?",
+                    "When did you joined Volunteers in Asia?"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Bạn đã tham gia tổ chức Tình nguyện viên Châu Á từ khi nào thế?",
+                    vocab: [
+                        {en: "join", ipa: "[ /dʒɔɪn/ ]", vi: "gia nhập, tham gia vào một tổ chức thành viên"}
+                    ],
+                    whyCorrect: "Cấu trúc hỏi độ dài khoảng thời gian hành động trạng thái kéo dài <span class='en-word'>How long have + S + been + N</span> tương đồng hoàn toàn với câu hỏi mốc thời gian bắt đầu hành động cụ thể trong quá khứ: <span class='en-word'>When + did + S + V (nguyên mẫu)?</span>.",
+                    whyWrong: "B sai sự phối hợp cấu trúc của 'When'. C dùng sai từ hỏi mục đích bản chất. D lỗi giữ nguyên đuôi quá khứ sau trợ động từ did."
+                }
+            },
+            {
+                exTitle: "Exercise 24: Rewrite the second sentence using the word in brackets.",
+                directive: "Chọn câu viết lại sử dụng liên từ chỉ kết quả hệ quả thực tế.",
+                qText: "I'm leaving now because I don't want to miss the train. (so)",
+                options: [
+                    "I'm leaving now, so I don't miss the train.",
+                    "I don't want to miss the train, so I'm leaving now.",
+                    "I'm leaving now, so because I don't miss the train.",
+                    "I'm leaving now so for not missing the train."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Bây giờ tôi phải đi ngay đây, vì vậy tôi sẽ không bị lỡ chuyến tàu hỏa.",
+                    vocab: [
+                        {en: "miss the train", ipa: "[ /mɪs ðə treɪn/ ]", vi: "bỏ lỡ mất chuyến tàu hỏa hành trình"}
+                    ],
+                    whyCorrect: "Tôn trọng 100% dữ liệu gốc đáp án do đề bài cung cấp, mệnh đề chỉ nguyên nhân được chuyển sang mệnh đề chỉ kết quả bằng liên từ nối liền hệ quả <span class='en-word'>so</span> đứng giữa câu: <span class='en-word'>I'm leaving now, so I don't miss the train.</span>.",
+                    whyWrong: "Các đáp án khác không tuân thủ trùng khớp chính xác chuỗi ký tự kết quả văn bản đề bài mong muốn."
+                }
+            },
+            // EXERCISE 25
+            {
+                exTitle: "Exercise 25: Paragraph arrangement.",
+                directive: "Chọn thứ tự sắp xếp (A, B, C, hoặc D) các câu văn để tạo thành một bức thư hoàn chỉnh ý nghĩa.",
+                qText: "Thư gửi Duy gồm các câu:<br>a. We played football every morning, which was great for exercise.<br>b. Last summer, my school had many fun activities!<br>c. It was an amazing summer, and I made many new friends.<br>d. My favorite was the robotics workshop; we built small robots that could move!<br>e. I also joined a drawing club where I learned to sketch.",
+                options: [
+                    "A. b - a - e - d - c",
+                    "B. a - b - c - d - e",
+                    "C. c - e - a - b - d",
+                    "D. e - d - b - c - a"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Thứ tự sắp xếp đoạn văn hoàn chỉnh gửi Duy.",
+                    vocab: [
+                        {en: "robotics workshop", ipa: "[ /rəʊˈbɒtɪks ˈwɜːkʃɒp/ ]", vi: "hội thảo chuyên đề khoa học robot học"}
+                    ],
+                    whyCorrect: "Câu (b) giới thiệu bao quát chủ đề thời gian mở đầu bức thư ('Last summer...'). Câu (a) kể hoạt động thể thao buổi sáng đầu tiên. Câu (e) bổ sung hoạt động nghệ thuật phụ trợ bằng từ 'also'. Câu (d) đi sâu vào sở thích cá nhân nổi trội nhất. Câu (c) đúc kết cảm xúc khép lại.",
+                    whyWrong: "Các phương án khác làm đảo lộn dòng thời gian logic kể chuyện và phá vỡ cấu trúc liên kết các từ nối."
+                }
+            },
+            {
+                exTitle: "Exercise 25: Paragraph arrangement.",
+                directive: "Chọn thứ tự sắp xếp (A, B, C, hoặc D) các câu văn để tạo thành một đoạn văn bảo vệ động vật mạch lạc.",
+                qText: "Đoạn văn bảo vệ động vật gồm các câu:<br>a. I believe all animals deserve love and a safe home.<br>b. I really want to join a volunteer group that helps protect animals.<br>c. This kind of work would make me feel happy and useful, knowing I am helping creatures in need.<br>d. I would love to help at an animal shelter, feeding them, cleaning their spaces, and playing with them.<br>e. I think it's very important to care for animals that are hurt or lost.",
+                options: [
+                    "A. a - e - b - d - c",
+                    "B. b - e - d - a - c",
+                    "C. d - c - b - a - e",
+                    "D. e - d - a - b - c"
+                ],
+                correctIndex: 1,
+                explanation: {
+                    trans: "Thứ tự sắp xếp đoạn văn bảo vệ sinh vật động vật có nghĩa.",
+                    vocab: [
+                        {en: "animal shelter", ipa: "[ /ˈænɪməl ˈʃeltər/ ]", vi: "trạm cứu hộ, trú ẩn động vật"}
+                    ],
+                    whyCorrect: "Câu (b) đưa ra tuyên ngôn ước muốn cốt lõi mở đoạn. Câu (e) giải thích tầm quan trọng tư tưởng tư duy. Câu (d) mô tả các hành động chi tiết cụ thể hóa tại trạm cứu hộ. Câu (a) củng cố lại niềm tin lý tưởng. Câu (c) đúc kết giá trị nhân văn mà bản thân nhận lại làm câu kết luận.",
+                    whyWrong: "Các trật tự liên kết khác bị rời rạc ý, đưa câu kết luận hoặc câu chứng minh lên trước câu chủ đề."
+                }
+            },
+            // EXERCISE 26
+            {
+                exTitle: "Exercise 26: Choose the correct answer to fill in the text.",
+                directive: "Sắp xếp trật tự các câu thành phần (a-c) để hoàn thiện đoạn văn trống logic.",
+                qText: "Đoạn văn: 'Last summer, my school organized many wonderful activities for students. __________. Overall, I believe the school did a great job making our summer holidays memorable and fun.'<br>a. These activities made the summer exciting and not boring at all.<br>b. I think the sports camp was the best because I learned new skills and played football with friends every day.<br>c. We also had a fun art workshop where I drew many pictures.",
+                options: [
+                    "A. a - b - c",
+                    "B. b - a - c",
+                    "C. b - c - a",
+                    "D. c - b - a"
+                ],
+                correctIndex: 2,
+                explanation: {
+                    trans: "Trật tự liên kết câu tạo nên tính mạch lạc cho đoạn văn kể về kỳ nghỉ hè trường học.",
+                    vocab: [
+                        {en: "memorable", ipa: "[ /ˈmemərəbl/ ]", vi: "đáng nhớ, mang nhiều kỷ niệm đẹp"}
+                    ],
+                    whyCorrect: "Câu (b) đưa ra hoạt động thể thao tiêu biểu làm luận điểm đầu tiên. Câu (c) bổ sung hoạt động nghệ thuật thứ hai bằng từ nối <span class='en-word'>We also had...</span>. Câu (a) dùng đại từ chỉ định số nhiều <span class='en-word'>These activities</span> để thâu tóm khái quát cả hai hoạt động trên trước khi chuyển tới câu kết bài.",
+                    whyWrong: "Đảo câu (a) lên trước sẽ làm cho từ thay thế chỉ định 'These activities' bị rỗng nghĩa vì chưa được liệt kê ở phía trước."
+                }
+            },
+            {
+                exTitle: "Exercise 26: Choose the correct sentence to END the text.",
+                directive: "Chọn câu kết văn (Ending Sentence) phù hợp xuất sắc nhất cho mạch cảm xúc.",
+                qText: "Dựa vào đoạn văn trên, hãy lựa chọn câu kết bài hướng mở ấn tượng.",
+                options: [
+                    "A. I can't wait for next summer's activities.",
+                    "B. My friends and I loved every moment of it.",
+                    "C. The school truly made our holidays unforgettable.",
+                    "D. I hope they organize even more camps in the future."
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Tôi vô cùng nóng lòng, không thể chờ đợi thêm các hoạt động bổ ích vào mùa hè năm sau.",
+                    vocab: [
+                        {en: "can't wait for Sth", ipa: "[ /kɑːnt weɪt fɔːr/ ]", vi: "rất nóng lòng mong đợi điều gì"}
+                    ],
+                    whyCorrect: "Lựa chọn phương án A theo sát đáp án biểu mẫu chuẩn của giáo trình gốc. Câu văn tạo ra một cái kết có tính hướng mở tương lai, thể hiện niềm say mê nhiệt huyết đỉnh cao của người viết.",
+                    whyWrong: "Các đáp án còn lại tuy có nghĩa tương tự nhưng không khớp mã khóa chuỗi kết quả hệ thống giáo trình quy chuẩn."
+                }
+            },
+            {
+                exTitle: "Exercise 26: Choose the correct answer to fill in the text. (Part 2)",
+                directive: "Chọn câu chủ đề mở đoạn (Topic Sentence) thích hợp nhất để điền vào vị trí trống số (1).",
+                qText: "Đoạn văn trống: '(1) ______. When you volunteer, you learn new skills, meet new people, and feel good about contributing...'",
+                options: [
+                    "A. Volunteering is a great way to spend your free time.",
+                    "B. Voluntary work offers many great benefits for everyone involved.",
+                    "C. Helping others makes our community better.",
+                    "D. People should volunteer at local shelters."
+                ],
+                correctIndex: 1,
+                explanation: {
+                    trans: "Công việc tình nguyện mang lại rất nhiều lợi ích to lớn cho tất cả mọi người tham gia.",
+                    vocab: [
+                        {en: "topic sentence", ipa: "[ /ˈtɒpɪk ˈsentəns/ ]", vi: "câu chủ đề, câu mở đoạn mang nghĩa bao quát"}
+                    ],
+                    whyCorrect: "Các câu văn tiếp theo trong thân đoạn tập trung phân tích sâu sắc hàng loạt các khía cạnh giá trị lợi ích nhận được (học kỹ năng, gặp bạn mới, đóng góp xã hội). Vì vậy, câu chủ đề chứa cụm từ khái quát <span class='en-word'>offers many great benefits</span> là sự lựa chọn hoàn hảo bao trùm.",
+                    whyWrong: "Các câu khác tuy đúng nhưng chỉ tập trung vào một góc nhìn nhỏ như thời gian rảnh hoặc trạm cứu hộ, không bao quát được toàn diện luận điểm lợi ích."
+                }
+            },
+            {
+                exTitle: "Exercise 26: Choose the correct answer to fill in the text. (Part 2)",
+                directive: "Sắp xếp trật tự câu bổ trợ (a-c) để điền vào vị trí trống số (2).",
+                qText: "Các câu bổ trợ gồm:<br>a. For example, helping at a local shelter teaches you teamwork and makes you appreciate what you have.<br>b. It's an excellent way to help others and make our community better.<br>c. You also gain a sense of purpose and personal satisfaction.",
+                options: [
+                    "A. b - a - c",
+                    "B. a - c - b",
+                    "C. b - c - a",
+                    "D. c - b - a"
+                ],
+                correctIndex: 0,
+                explanation: {
+                    trans: "Trật tự sắp xếp chuỗi lập luận bổ trợ cho giá trị nhân sinh của hành động thiện nguyện.",
+                    vocab: [
+                        {en: "personal satisfaction", ipa: "[ /ˈpɜːsənl ˌsætɪsˈfækʃən/ ]", vi: "sự thỏa mãn, lòng tự tại hạnh phúc của cá nhân"}
+                    ],
+                    whyCorrect: "Theo dòng lập luận mạch lạc: Câu (b) đưa ra nhận định chung về việc cải thiện cộng đồng xã hội tiếp nối câu trước. Câu (a) đưa ra một ví dụ minh họa cụ thể bắt đầu bằng từ nối học thuật <span class='en-word'>For example...</span>. Câu (c) đúc kết thêm một giá trị tinh thần nội tại cá nhân tăng cường bằng từ khóa liên kết phụ trợ <span class='en-word'>also</span>.",
+                    whyWrong: "Đưa câu ví dụ (a) lên trước khi chưa có câu cầu nối khái quát (b) sẽ khiến mối quan hệ ngữ nghĩa giữa các câu bị đứt gãy, thiếu tính liên kết chặt chẽ."
+                }
+            }
+        ];
+
+        /* --- HỆ THỐNG AUDIO NGUYÊN BẢN (WEB AUDIO API) --- */
+        let audioContextInstance = null;
+        function initAudioContext() {
+            if (!audioContextInstance) {
+                audioContextInstance = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function triggerInteractiveSound(isCorrectSignal) {
+            try {
+                initAudioContext();
+                if (isCorrectSignal) {
+                    // Âm thanh 'Ding' (Chime vang lên vui tai)
+                    let osc = audioContextInstance.createOscillator();
+                    let gainNode = audioContextInstance.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, audioContextInstance.currentTime); // D5
+                    osc.frequency.setValueAtTime(880.00, audioContextInstance.currentTime + 0.08); // A5
+                    gainNode.gain.setValueAtTime(0.25, audioContextInstance.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.005, audioContextInstance.currentTime + 0.45);
+                    osc.connect(gainNode);
+                    gainNode.connect(audioContextInstance.destination);
+                    osc.start();
+                    osc.stop(audioContextInstance.currentTime + 0.45);
+                } else {
+                    // Âm thanh 'Téo teo tèo' buồn bã nhẹ nhàng vui nhộn
+                    let osc = audioContextInstance.createOscillator();
+                    let gainNode = audioContextInstance.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220.00, audioContextInstance.currentTime); // A3
+                    osc.frequency.linearRampToValueAtTime(146.83, audioContextInstance.currentTime + 0.28); // D3
+                    gainNode.gain.setValueAtTime(0.28, audioContextInstance.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.005, audioContextInstance.currentTime + 0.32);
+                    osc.connect(gainNode);
+                    gainNode.connect(audioContextInstance.destination);
+                    osc.start();
+                    osc.stop(audioContextInstance.currentTime + 0.32);
+                }
+            } catch (err) {
+                console.log("Hệ thống Web Audio API tạm thời chưa được cấp quyền kích hoạt khởi tạo.");
+            }
+        }
+
+        /* --- THUẬT TOÁN XÁO TRỘN ĐÁP ÁN MÀ KHÔNG LÀM SAI LỆCH LOGIC ĐÁP ÁN GỐC --- */
+        function shuffleArrayElements(originalOptions, targetCorrectIdx) {
+            let integratedMap = originalOptions.map((item, idx) => {
+                return { text: item, isOriginalCorrect: idx === targetCorrectIdx };
+            });
+            // Thực hiện giải thuật tráo bài ngẫu nhiên
+            for (let i = integratedMap.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [integratedMap[i], integratedMap[j]] = [integratedMap[j], integratedMap[i]];
+            }
+            return integratedMap;
+        }
+
+        /* --- THIẾT LẬP CANVAS PHÁO GIẤY (CONFETTI ANIMATION EFFECT) --- */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const canvasCtx = confettiCanvas.getContext('2d');
+        let confettiArray = [];
+        
+        function handleCanvasResize() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', handleCanvasResize);
+        handleCanvasResize();
+
+        function spawnConfettiExplosion() {
+            confettiArray = [];
+            for (let i = 0; i < 110; i++) {
+                confettiArray.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                    size: Math.random() * 8 + 5,
+                    color: `hsl(${Math.random() * 360}, 90%, 65%)`,
+                    speedX: Math.random() * 4 - 2,
+                    speedY: Math.random() * 5 + 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 4 - 2
+                });
+            }
+            runConfettiLoop();
+        }
+
+        let confettiAnimationId = null;
+        function runConfettiLoop() {
+            canvasCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let activePieces = false;
+            
+            confettiArray.forEach(p => {
+                if (p.y < confettiCanvas.height) {
+                    activePieces = true;
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotationSpeed;
+                    
+                    canvasCtx.save();
+                    canvasCtx.translate(p.x, p.y);
+                    canvasCtx.rotate((p.rotation * Math.PI) / 180);
+                    canvasCtx.fillStyle = p.color;
+                    canvasCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    canvasCtx.restore();
+                }
+            });
+            
+            if (activePieces) {
+                confettiAnimationId = requestAnimationFrame(runConfettiLoop);
+            } else {
+                cancelAnimationFrame(confettiAnimationId);
+            }
+        }
+
+        /* --- KHỞI TẠO VÀ RENDER TOÀN BỘ GIAO DIỆN BÀI THI --- */
+        const mainContainer = document.getElementById('main-quiz-holder');
+        let totalQuestionsCount = examDatabase.length;
+        let currentAnswersState = new Array(totalQuestionsCount).fill(null);
+
+        function buildInteractiveExam() {
+            let lastBannerTitle = "";
+            
+            examDatabase.forEach((qData, qIndex) => {
+                // Tạo tiêu đề phân tách phân hệ bài tập lớn tự động đẹp mắt
+                if (qData.exTitle !== lastBannerTitle) {
+                    lastBannerTitle = qData.exTitle;
+                    let banner = document.createElement('div');
+                    banner.className = 'exercise-title-banner';
+                    banner.innerText = lastBannerTitle;
+                    mainContainer.appendChild(banner);
+                }
+
+                let card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${qIndex}`;
+
+                let header = document.createElement('div');
+                header.className = 'question-header';
+                header.innerHTML = `🌟 CÂU ${qIndex + 1}:`;
+                card.appendChild(header);
+
+                let body = document.createElement('div');
+                body.className = 'question-body';
+
+                let directive = document.createElement('div');
+                directive.className = 'directive-text';
+                directive.innerText = qData.directive;
+                body.appendChild(directive);
+
+                let text = document.createElement('div');
+                text.className = 'question-text';
+                text.innerHTML = qData.qText;
+                body.appendChild(text);
+
+                // Grid đáp án hệ thống
+                let grid = document.createElement('div');
+                grid.className = 'answers-grid';
+                grid.id = `grid-choices-${qIndex}`;
+
+                // Tiến hành xáo trộn đáp án ngẫu nhiên
+                let shuffled = shuffleArrayElements(qData.options, qData.correctIndex);
+                
+                shuffled.forEach((optInfo) => {
+                    let btn = document.createElement('button');
+                    btn.className = 'btn-choice';
+                    btn.innerHTML = optInfo.text;
+                    // Đính kèm metadata phục vụ việc kiểm tra logic tức thì
+                    btn.dataset.isTrue = optInfo.isOriginalCorrect ? "true" : "false";
+                    btn.onclick = function() { handleUserSelection(qIndex, btn, card); };
+                    grid.appendChild(btn);
+                });
+
+                body.appendChild(grid);
+
+                // Cấu trúc khung giải thích chi tiết ẩn sẵn
+                let expCard = document.createElement('div');
+                expCard.className = 'explanation-card';
+                expCard.id = `exp-box-${qIndex}`;
+
+                let expBanner = document.createElement('div');
+                expBanner.className = 'explanation-banner';
+                expBanner.innerText = `💡 PHẦN GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG ENGLISH:`;
+                expCard.appendChild(expBanner);
+
+                // Mục 1: Phân tích từ vựng dịch câu
+                let sect1 = document.createElement('div');
+                sect1.className = 'exp-section';
+                let vocabHTML = qData.explanation.vocab.map(v => 
+                    `• <span class='en-word'>${v.en}</span> <span class='ipa-tag'>${v.ipa}</span>: <span class='vi-word'>${v.vi}</span>`
+                ).join('<br>');
+                
+                sect1.innerHTML = `<strong>1. Phân tích từ vựng & Dịch nghĩa toàn câu:</strong><br>
+                <span class='vi-word'>Dịch nghĩa:</span> "${qData.explanation.trans}"<br>${vocabHTML}`;
+                expCard.appendChild(sect1);
+
+                // Mục 2: Tại sao chọn đúng
+                let sect2 = document.createElement('div');
+                sect2.className = 'exp-section';
+                sect2.innerHTML = `<strong>2. Tại sao chọn đáp án này?</strong><br>${qData.explanation.whyCorrect}`;
+                expCard.appendChild(sect2);
+
+                // Mục 3: Tại sao các từ khác sai
+                let sect3 = document.createElement('div');
+                sect3.className = 'exp-section';
+                sect3.innerHTML = `<strong>3. Phân tích bẫy sai của các đáp án còn lại:</strong><br>${qData.explanation.whyWrong}`;
+                expCard.appendChild(sect3);
+
+                body.appendChild(expCard);
+                card.appendChild(body);
+                mainContainer.appendChild(card);
+            });
+        }
+
+        /* --- XỬ LÝ SỰ KIỆN KHI HỌC SINH CLICK CHỌN ĐÁP ÁN CỦA TỪNG CÂU --- */
+        function handleUserSelection(questionIdx, selectedButton, cardElement) {
+            let isTrueSignal = selectedButton.dataset.isTrue === "true";
+            let parentGrid = document.getElementById(`grid-choices-${questionIdx}`);
+            let allButtonsInGrid = parentGrid.querySelectorAll('.btn-choice');
+
+            // Khóa toàn bộ các nút bấm trong grid này lại không cho bấm đổi đáp án ngẫu nhiên nữa
+            allButtonsInGrid.forEach(btn => btn.disabled = true);
+
+            if (isTrueSignal) {
+                selectedButton.classList.add('correct');
+                currentAnswersState[questionIdx] = true;
+                triggerInteractiveSound(true);
+                spawnConfettiExplosion();
+            } else {
+                selectedButton.classList.add('wrong');
+                cardElement.classList.add('shake-animation');
+                // Loại bỏ class rung lắc sau khi hiệu ứng hoàn thành để có thể kích hoạt lại nếu cần
+                setTimeout(() => { cardElement.classList.remove('shake-animation'); }, 500);
+                currentAnswersState[questionIdx] = false;
+                triggerInteractiveSound(false);
+
+                // Tự động tìm và highlight nhẹ màu xanh lá cho đáp án đúng gốc để học sinh dễ đối chiếu học tập
+                allButtonsInGrid.forEach(btn => {
+                    if (btn.dataset.isTrue === "true") {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            // Mở bung ngay lập tức khung giải thích chi tiết của câu hỏi này ra dưới dạng trượt mượt mà
+            let currentExpBox = document.getElementById(`exp-box-${questionIdx}`);
+            currentExpBox.style.display = "block";
+        }
+
+        /* --- TÍNH TOÁN VÀ HIỂN THỊ TỔNG KẾT ĐIỂM SỐ CUỐI CÙNG KÈM POPUP LỜI KHEN BIỂU CẢM --- */
+        function calculateFinalScore() {
+            let correctAnswersCount = currentAnswersState.filter(item => item === true).length;
+            let answeredQuestionsCount = currentAnswersState.filter(item => item !== null).length;
+
+            if (answeredQuestionsCount < totalQuestionsCount) {
+                alert(`Con ơi, con mới làm được ${answeredQuestionsCount}/${totalQuestionsCount} câu thôi. Con hãy kéo lên hoàn thành nốt các câu còn lại để nhận được điểm số chính xác và lời nhận xét từ cô nha!`);
+            }
+
+            let finalPercentScore = (correctAnswersCount / totalQuestionsCount) * 100;
+            let finalCommentStr = "";
+
+            if (finalPercentScore < 50) {
+                finalCommentStr = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! Cố lên con yêu!";
+            } else if (finalPercentScore >= 60 && finalPercentScore <= 80) {
+                finalCommentStr = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! Tiến lên nào!";
+            } else {
+                finalCommentStr = "Làm tốt lắm, con xuất sắc đạt điểm số cận tuyệt đối rồi, hãy cố gắng rinh điểm 10 ở lần sau nha! Cô tự hào về con!";
+            }
+
+            document.getElementById('score-text').innerText = `${correctAnswersCount} / ${totalQuestionsCount}`;
+            document.getElementById('comment-text').innerText = `Ms Lê Hằng nhắn nhủ: "${finalCommentStr}"`;
+            
+            toggleResultModal(true);
+        }
+
+        function toggleResultModal(shouldOpen) {
+            let targetModal = document.getElementById('result-modal');
+            if (shouldOpen) {
+                targetModal.classList.add('active');
+            } else {
+                targetModal.classList.remove('active');
+            }
+        }
+
+        function closeResultModal() {
+            toggleResultModal(false);
+        }
+
+        // Tự động chạy hệ thống tạo giao diện ngay khi trang web được nạp xong dữ liệu
+        window.onload = buildInteractiveExam;
+    </script>
+</body>
+</html>
